@@ -17,8 +17,14 @@ profit, a hard time stop, or an immediate exit if the creator sells.
 
 If the distinct-coin count falls behind the pace needed for the 20-coin
 round-trip guardrail over a 6-hour window, small filler buys on a looser
-filter keep the guardrail reachable in a quiet window.  Deterministic: no
-clock, no randomness, no network, no files.  Paper money only.
+filter keep the guardrail reachable in a quiet window.  Sixteen parameter
+variants were graded on the kit's dev window; the shipped set (decide in
+the first 10 slots, at least 6 distinct buyers, score at least 6.5, base
+stake 0.09 SOL, +30%/-6% exits, 35-slot time stop) was the least negative
+of them there (-0.134 SOL, 91 round trips, 2.46% max drawdown), which is
+a variance ticket on the fresh final window, not a proven edge.
+Deterministic: no clock, no randomness, no network, no files.  Paper
+money only.
 """
 
 import os
@@ -53,6 +59,9 @@ TRAIL_GIVEBACK = 0.94          # exit if price falls to 94% of peak
 TIME_STOP_SLOTS = 35
 
 # --- guardrail pacing ------------------------------------------------------
+# The final window is 6 hours; at roughly 2.5 slots a second that is about
+# 54k slots, so filler pacing is measured against that horizon even though
+# the dev window runs longer.
 WINDOW_SLOTS = 54_000          # ~6 hours of slots
 TARGET_COINS = 28
 FILLER_STAKE = int(0.013 * SOL)
